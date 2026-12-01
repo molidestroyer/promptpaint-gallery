@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { padding: 90px 80px 80px; display: flex; flex-direction: column; gap: 46px; background: linear-gradient(170deg, var(--pp-bg), var(--pp-bg-2)); }
+  .kicker { align-self: flex-start; background: var(--pp-accent); color: var(--pp-on-accent); font-size: 28px; }
+  .title { font-size: 96px; }
+  .cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; flex: 1; }
+  .col { border-radius: 40px; padding: 44px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+  .before { background: var(--pp-surface); color: var(--pp-on-surface); box-shadow: var(--pp-shadow); }
+  .after { background: var(--pp-primary); color: var(--pp-on-primary); box-shadow: var(--pp-shadow); }
+  .lab { font-size: 34px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; opacity: .85; }
+  .before .num { font-family: var(--pp-font-heading); font-size: 92px; font-weight: 900; text-decoration: line-through; text-decoration-thickness: 8px; opacity: .6; }
+  .after .num { font-family: var(--pp-font-heading); font-size: 150px; font-weight: 900; letter-spacing: -4px; line-height: .9; }
+  .row { display: flex; align-items: center; gap: 24px; justify-content: space-between; }
+  .saving { background: var(--pp-accent); color: var(--pp-on-accent); font-size: 32px; rotate: -3deg; }
+  .cta { font-size: 38px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="chip kicker" data-hide-empty data-layer-id="kicker" data-layer-name="Kicker">{{kicker}}</div>
+  <div class="h title" data-hide-empty data-layer-id="title" data-layer-name="Title">{{title|rich}}</div>
+  <div class="cols">
+    <div class="col before" data-layer-id="before" data-layer-name="Old price"><div class="lab">{{beforeLabel}}</div><div class="num">{{before}}</div></div>
+    <div class="col after" data-layer-id="after" data-layer-name="New price"><div class="lab">{{afterLabel}}</div><div class="num">{{after}}</div></div>
+  </div>
+  <div class="row"><div class="chip saving" data-hide-empty data-layer-id="saving" data-layer-name="Saving">{{saving}}</div><div class="cta" data-hide-empty data-layer-id="cta" data-layer-name="Call to action">{{cta}}</div></div>
+  <div class="brand" style="font-size:30px" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div>
+</body>
+</html>

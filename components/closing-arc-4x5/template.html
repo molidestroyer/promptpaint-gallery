@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { padding: 120px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 36px; background: linear-gradient(180deg, var(--pp-bg), var(--pp-bg-2)); overflow: hidden; }
+  .sun { position: absolute; left: 50%; bottom: -440px; width: 1300px; height: 1000px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, var(--pp-accent), var(--pp-primary)); box-shadow: 0 0 0 40px var(--pp-accent-soft), 0 0 0 90px color-mix(in srgb, var(--pp-accent-soft) 50%, transparent); }
+  .kicker { position: relative; font-size: 30px; font-weight: 800; letter-spacing: 4px; color: var(--pp-accent-text); }
+  .title { position: relative; font-size: 120px; }
+  .text { position: relative; font-size: 40px; color: var(--pp-muted); }
+  .brand { position: absolute; bottom: 90px; left: 50%; translate: -50% 0; font-size: 34px; }
+  .title { font-size: 140px; }
+</style>
+</head>
+<body>
+  <div class="sun" data-layer-id="sun" data-layer-name="Sun" data-layer-bleed></div>
+  <div class="kicker" data-hide-empty data-layer-id="kicker" data-layer-name="Kicker">{{kicker}}</div>
+  <div class="h title" data-hide-empty data-layer-id="title" data-layer-name="Title">{{title|rich}}</div>
+  <div class="text" data-hide-empty data-layer-id="text" data-layer-name="Text">{{text|rich}}</div>
+  <div class="brand pill" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div>
+</body>
+</html>

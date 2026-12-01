@@ -1,0 +1,63 @@
+{
+  "name": "Offer: photo mosaic",
+  "description": "Post with a grid of up to four photos on white cards, a title band and a price chip. For a collection, a menu or a before/after set.",
+  "format": "4:5",
+  "category": "offer",
+  "tags": [
+    "collection",
+    "grid",
+    "photos",
+    "shop"
+  ],
+  "params": [
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "New *autumn* collection",
+      "max": 48
+    },
+    {
+      "key": "image",
+      "label": "Photo 1",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Photo 2",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "image3",
+      "label": "Photo 3",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "image4",
+      "label": "Photo 4",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "price",
+      "label": "Price chip",
+      "example": "From 19 €",
+      "max": 16
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

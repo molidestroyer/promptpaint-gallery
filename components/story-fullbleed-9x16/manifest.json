@@ -1,0 +1,51 @@
+{
+  "name": "Story: full-bleed cover",
+  "description": "Story with the photo on the whole screen, a dark veil at the bottom, a chip, a huge title and a short line. The hook of a series of stories.",
+  "format": "9:16",
+  "category": "cover",
+  "tags": [
+    "story",
+    "photo",
+    "hook",
+    "cover"
+  ],
+  "params": [
+    {
+      "key": "chip",
+      "label": "Chip",
+      "example": "NEW",
+      "max": 16
+    },
+    {
+      "key": "image",
+      "label": "Photo (a scene or product; NOT the logo)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "This changes|*everything*",
+      "max": 40
+    },
+    {
+      "key": "text",
+      "label": "Short line",
+      "example": "Swipe to see how",
+      "max": 50
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

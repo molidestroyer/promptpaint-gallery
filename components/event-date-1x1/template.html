@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { padding: 80px; display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: center; background: linear-gradient(160deg, var(--pp-bg), var(--pp-bg-2)); }
+  .cal { border-radius: 40px; overflow: hidden; background: var(--pp-surface); color: var(--pp-on-surface); box-shadow: var(--pp-shadow); text-align: center; }
+  .m { background: var(--pp-accent); color: var(--pp-on-accent); font-size: 52px; font-weight: 900; letter-spacing: 6px; padding: 20px 0; }
+  .d { font-family: var(--pp-font-heading); font-size: 180px; font-weight: 900; line-height: 1.1; padding: 10px 0 30px; }
+  .info { display: flex; flex-direction: column; gap: 26px; }
+  .title { font-size: 96px; }
+  .line { font-size: 40px; font-weight: 700; }
+  .line.place { color: var(--pp-muted); font-weight: 600; }
+  .cta { align-self: flex-start; background: var(--pp-primary); color: var(--pp-on-primary); border-radius: 999px; padding: 18px 42px; font-size: 38px; font-weight: 800; }
+  .brand { font-size: 28px; }
+</style>
+</head>
+<body>
+  <div class="cal" data-layer-id="date" data-layer-name="Date"><div class="m">{{month}}</div><div class="d">{{day}}</div></div>
+  <div class="info">
+    <div class="h title" data-hide-empty data-layer-id="title" data-layer-name="Title">{{title|rich}}</div>
+    <div class="line" data-hide-empty data-layer-id="time" data-layer-name="Time">{{time}}</div>
+    <div class="line place" data-hide-empty data-layer-id="place" data-layer-name="Place">{{place}}</div>
+    <div class="cta" data-hide-empty data-layer-id="cta" data-layer-name="Call to action">{{cta}}</div>
+    <div class="brand" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div>
+  </div>
+</body>
+</html>

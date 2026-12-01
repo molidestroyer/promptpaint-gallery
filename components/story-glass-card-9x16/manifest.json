@@ -1,0 +1,57 @@
+{
+  "name": "Story: glass card",
+  "description": "Story with the photo blurred and tinted behind, and a frosted glass card in the center with the photo, a title, a short text and a pill.",
+  "format": "9:16",
+  "category": "offer",
+  "tags": [
+    "story",
+    "glass",
+    "product",
+    "modern"
+  ],
+  "params": [
+    {
+      "key": "image",
+      "label": "Photo (a scene or product; NOT the logo)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "kicker",
+      "label": "Kicker",
+      "example": "BEST SELLER",
+      "max": 18
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "The *cozy* blanket",
+      "max": 36
+    },
+    {
+      "key": "text",
+      "label": "Short text",
+      "example": "Soft, warm and machine washable.",
+      "max": 80
+    },
+    {
+      "key": "pill",
+      "label": "Pill",
+      "example": "35 € · Link in bio",
+      "max": 30
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

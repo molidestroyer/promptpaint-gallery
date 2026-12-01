@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { display: flex; align-items: center; justify-content: center; background: radial-gradient(70% 60% at 50% 30%, var(--pp-accent-soft), transparent 70%), var(--pp-bg); }
+  .paper { width: 700px; background: #fffdf7; color: #1d1d1f; padding: 70px 60px; display: flex; flex-direction: column; gap: 28px; font-family: ui-monospace, Menlo, Consolas, monospace; box-shadow: var(--pp-shadow); rotate: -2deg;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 40px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 40px 51% repeat-x; }
+  .kicker { font-size: 34px; font-weight: 800; text-align: center; letter-spacing: 3px; border-bottom: 3px dashed #1d1d1f; padding-bottom: 24px; }
+  .lines { display: flex; flex-direction: column; gap: 16px; }
+  .line { font-size: 34px; display: flex; gap: 14px; }
+  .line::before { content: '›'; color: var(--pp-accent-text); font-weight: 900; }
+  .total { border-top: 3px dashed #1d1d1f; padding-top: 24px; font-size: 38px; font-weight: 800; }
+  .text { text-align: center; font-size: 30px; }
+  .brand { justify-content: center; font-size: 28px; font-family: var(--pp-font-body); }
+</style>
+</head>
+<body>
+  <div class="paper" data-layer-id="receipt" data-layer-name="Receipt">
+    <div class="kicker" data-hide-empty data-layer-id="kicker" data-layer-name="Heading">{{kicker}}</div>
+    <div class="lines" data-layer-id="lines" data-layer-name="Lines">{{lines|list:line}}</div>
+    <div class="total" data-hide-empty data-layer-id="total" data-layer-name="Total">{{total}}</div>
+    <div class="text" data-hide-empty data-layer-id="text" data-layer-name="Thank you">{{text}}</div>
+    <div class="brand" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div>
+  </div>
+</body>
+</html>

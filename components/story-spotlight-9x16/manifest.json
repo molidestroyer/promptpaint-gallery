@@ -1,0 +1,51 @@
+{
+  "name": "Story: product spotlight",
+  "description": "Story for a cut-out product: the product in the center on a color halo, a small line on top, a big name and the price. Use a product photo on a plain background.",
+  "format": "9:16",
+  "category": "offer",
+  "tags": [
+    "story",
+    "product",
+    "spotlight",
+    "shop"
+  ],
+  "params": [
+    {
+      "key": "kicker",
+      "label": "Small line on top",
+      "example": "JUST ARRIVED",
+      "max": 20
+    },
+    {
+      "key": "image",
+      "label": "Product photo (cut-out or plain background)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "The *mini* speaker",
+      "max": 36
+    },
+    {
+      "key": "price",
+      "label": "Price",
+      "example": "39 €",
+      "max": 10
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}
