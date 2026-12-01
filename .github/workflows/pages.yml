@@ -1,0 +1,47 @@
+name: Publish index
+# After a merge: build index.json (the list that the promptpaint app searches) and publish it on GitHub Pages.
+# File addresses point to this exact commit, so a later change cannot alter an installed component.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: molidestroyer/promptpaint
+          path: _promptpaint
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --prefix _promptpaint
+      - run: |
+          shopt -s nullglob
+          dirs=(components/*/)
+          [ ${#dirs[@]} -eq 0 ] || node _promptpaint/bin/promptpaint.js validate "${dirs[@]}"
+          node _promptpaint/bin/promptpaint.js index components "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}" _site/index.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
