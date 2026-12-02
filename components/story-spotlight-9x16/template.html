@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { padding: 120px 70px 260px; }
+  .topbar { position: absolute; top: 90px; left: 70px; right: 70px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar .brand { font-size: 30px; }
+  body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; background: linear-gradient(180deg, var(--pp-bg), var(--pp-bg-2)); }
+  .kicker { margin-top: 60px; font-size: 32px; font-weight: 800; letter-spacing: 5px; color: var(--pp-accent-text); }
+  .stage { position: relative; width: 860px; height: 860px; display: flex; align-items: center; justify-content: center; }
+  .halo { position: absolute; inset: 40px; border-radius: 50%; background: radial-gradient(circle, var(--pp-accent) 0%, var(--pp-accent-soft) 55%, transparent 70%); }
+  .stage img { position: relative; max-width: 78%; max-height: 78%; object-fit: contain; filter: drop-shadow(0 40px 40px rgba(0,0,0,.35)); }
+  body:has(.stage img[src=""]) { justify-content: center; }
+  body:has(.stage img[src=""]) .stage { height: 300px; }
+  body:has(.stage img[src=""]) .title { font-size: 170px; }
+  .title { font-size: 120px; }
+  .price { background: var(--pp-primary); color: var(--pp-on-primary); border-radius: 999px; padding: 18px 56px; font-family: var(--pp-font-heading); font-size: 80px; font-weight: 900; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="brand" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div></div>
+  <div class="kicker" data-hide-empty data-layer-id="kicker" data-layer-name="Kicker">{{kicker}}</div>
+  <div class="stage" data-layer-id="photo" data-layer-name="Product"><div class="halo"></div><img src="{{image}}" alt=""></div>
+  <div class="h title" data-hide-empty data-layer-id="title" data-layer-name="Title">{{title|rich}}</div>
+  <div class="price" data-hide-empty data-layer-id="price" data-layer-name="Price">{{price}}</div>
+</body>
+</html>

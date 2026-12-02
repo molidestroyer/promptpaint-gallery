@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { padding: 120px 70px 260px; }
+  .topbar { position: absolute; top: 90px; left: 70px; right: 70px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar .brand { font-size: 30px; }
+  body { display: flex; flex-direction: column; justify-content: center; gap: 50px; }
+  .bg { position: absolute; inset: -60px; }
+  .bg img { filter: blur(26px) saturate(1.1); }
+  .shade { position: absolute; inset: 0; background: color-mix(in srgb, var(--pp-bg) 72%, transparent); }
+  .mark { position: relative; font-family: Georgia, serif; font-size: 300px; line-height: .5; color: var(--pp-accent); height: 120px; }
+  .quote { position: relative; font-size: 120px; line-height: 1.05; }
+  .stars { position: relative; font-size: 56px; color: var(--pp-accent-text); letter-spacing: 8px; }
+  .author { position: relative; font-size: 44px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="bg"><img class="fill" src="{{image}}" alt=""></div><div class="shade"></div>
+  <div class="topbar"><div class="brand" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div></div>
+  <div class="mark" data-layer-id="mark" data-layer-name="Quote mark" data-layer-decor>“</div>
+  <div class="h quote" data-hide-empty data-layer-id="quote" data-layer-name="Quote">{{quote|rich}}</div>
+  <div class="stars" data-hide-empty data-layer-id="stars" data-layer-name="Stars">{{stars}}</div>
+  <div class="author" data-hide-empty data-layer-id="author" data-layer-name="Author">{{author}}</div>
+</body>
+</html>

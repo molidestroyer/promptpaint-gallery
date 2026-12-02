@@ -1,0 +1,45 @@
+{
+  "name": "Closing: sunset arc",
+  "description": "Closing post with a big color arc at the bottom like a sun going down: kicker, message, line and brand. For the end of a carousel or of the day.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "closing",
+    "goodnight",
+    "calm",
+    "carousel"
+  ],
+  "params": [
+    {
+      "key": "kicker",
+      "label": "Kicker",
+      "example": "SEE YOU TOMORROW",
+      "max": 24
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Thanks for|*being here*",
+      "max": 36
+    },
+    {
+      "key": "text",
+      "label": "Line",
+      "example": "New offers at 9:00.",
+      "max": 60
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

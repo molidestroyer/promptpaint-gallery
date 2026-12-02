@@ -1,0 +1,45 @@
+{
+  "name": "Editorial on paper",
+  "description": "Calm editorial post: light paper texture feel, a giant title, a thin rule, a short text and the brand. Good for news, tips and announcements.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "editorial",
+    "news",
+    "minimal",
+    "text"
+  ],
+  "params": [
+    {
+      "key": "kicker",
+      "label": "Small line on top",
+      "example": "Issue 12 · Tips",
+      "max": 30
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Less is|*more*",
+      "max": 30
+    },
+    {
+      "key": "text",
+      "label": "Short text",
+      "example": "Three small changes that make a room look bigger, without new furniture.",
+      "max": 140
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

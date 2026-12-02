@@ -1,0 +1,51 @@
+{
+  "name": "Medal badge",
+  "description": "Announcement with radial rays and a big round medal in the center with an emoji or short word, a title and a line. For awards, records and milestones.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "award",
+    "milestone",
+    "celebration",
+    "badge"
+  ],
+  "params": [
+    {
+      "key": "symbol",
+      "label": "Emoji or short word in the medal",
+      "example": "🏆",
+      "max": 4
+    },
+    {
+      "key": "kicker",
+      "label": "Kicker",
+      "example": "THANK YOU",
+      "max": 20
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "*10,000* happy|customers",
+      "max": 40
+    },
+    {
+      "key": "text",
+      "label": "Line under the title",
+      "example": "You made this year special.",
+      "max": 70
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

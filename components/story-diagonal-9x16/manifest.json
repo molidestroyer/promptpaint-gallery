@@ -1,0 +1,51 @@
+{
+  "name": "Story: diagonal band",
+  "description": "Story with the photo on the bottom part and a diagonal color band on top that holds the title. Strong and editorial.",
+  "format": "9:16",
+  "category": "announcement",
+  "tags": [
+    "story",
+    "bold",
+    "photo",
+    "news"
+  ],
+  "params": [
+    {
+      "key": "kicker",
+      "label": "Kicker",
+      "example": "NEWS",
+      "max": 16
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "We open a|*second shop*",
+      "max": 40
+    },
+    {
+      "key": "image",
+      "label": "Photo (a scene or product; NOT the logo)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "text",
+      "label": "Line on the photo",
+      "example": "From 15 March, in the city center",
+      "max": 60
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

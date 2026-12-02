@@ -1,0 +1,45 @@
+{
+  "name": "Closing: diagonal ribbons",
+  "description": "Bold closing post: two diagonal ribbons that repeat a word from side to side, with a central card for the message and the brand.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "closing",
+    "bold",
+    "promo",
+    "carousel"
+  ],
+  "params": [
+    {
+      "key": "ribbon",
+      "label": "Word repeated on the ribbons",
+      "example": "FOLLOW",
+      "max": 14
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Do not miss|the *next one*",
+      "max": 36
+    },
+    {
+      "key": "text",
+      "label": "Line",
+      "example": "Turn on notifications 🔔",
+      "max": 50
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "author": "promptpaint"
+}

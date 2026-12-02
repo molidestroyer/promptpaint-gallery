@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 60px; text-align: center; background: var(--pp-accent); color: var(--pp-on-accent); padding: 200px 80px 260px; }
+  .seal { width: 620px; height: 620px; border-radius: 50%; background: var(--pp-surface); color: var(--pp-on-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; box-shadow: var(--pp-shadow), 0 0 0 20px color-mix(in srgb, var(--pp-surface) 35%, transparent); }
+  .seal img { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; }
+  .seal span { font-family: var(--pp-font-heading); font-size: 56px; font-weight: 900; max-width: 480px; }
+  .title { font-size: 110px; }
+  .title em { color: inherit; text-decoration: underline; text-decoration-thickness: 10px; text-underline-offset: 10px; }
+  .link { background: var(--pp-primary); color: var(--pp-on-primary); border-radius: 999px; padding: 26px 60px; font-size: 46px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="seal" data-layer-id="brand" data-layer-name="Seal"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div>
+  <div class="h title" data-hide-empty data-layer-id="title" data-layer-name="Title">{{title|rich}}</div>
+  <div class="link" data-hide-empty data-layer-id="link" data-layer-name="Link">{{link}}</div>
+</body>
+</html>

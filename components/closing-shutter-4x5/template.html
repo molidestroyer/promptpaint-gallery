@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: var(--pp-font-body); color: var(--pp-text); background: var(--pp-bg); position: relative; }
+  .h { font-family: var(--pp-font-heading); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+  em { font-style: normal; color: var(--pp-accent-text); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 12px 28px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+  .brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .brand:has(span:empty):has(img[src=""]) { display: none; }
+  .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-hide-empty]:empty { display: none !important; }
+  /* Brand on top of a photo or a strong color: a dark pill keeps it readable. */
+  .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
+  .brand.pill:has(img[src=""]) { padding-left: 26px; }
+  body { background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--pp-text) 14%, var(--pp-bg)) 0 46px, color-mix(in srgb, var(--pp-text) 22%, var(--pp-bg)) 46px 52px, color-mix(in srgb, var(--pp-text) 8%, var(--pp-bg)) 52px 60px); display: flex; flex-direction: column; align-items: center; padding-top: 120px; }
+  .cords { position: relative; width: 560px; height: 160px; }
+  .cords::before, .cords::after { content: ''; position: absolute; top: 0; width: 6px; height: 190px; background: var(--pp-text); }
+  .cords::before { left: 60px; rotate: 18deg; transform-origin: top; } .cords::after { right: 60px; rotate: -18deg; transform-origin: top; }
+  .sign { width: 880px; min-height: 620px; justify-content: center; background: var(--pp-surface); color: var(--pp-on-surface); border: 10px solid var(--pp-primary); border-radius: 30px; padding: 60px 50px; text-align: center; display: flex; flex-direction: column; gap: 26px; box-shadow: var(--pp-shadow); rotate: -2deg; }
+  .title { font-size: 120px; }
+  .text { font-size: 46px; font-weight: 700; }
+  .note { margin-top: 70px; background: var(--pp-bg); color: var(--pp-text); border-radius: 999px; padding: 16px 38px; font-size: 32px; font-weight: 700; }
+  .brand { justify-content: center; font-size: 30px; }
+</style>
+</head>
+<body>
+  <div class="cords"></div>
+  <div class="sign" data-layer-id="sign" data-layer-name="Sign">
+    <div class="h title" data-hide-empty data-layer-id="title" data-layer-name="Sign title">{{sign}}</div>
+    <div class="text" data-hide-empty data-layer-id="text" data-layer-name="Text">{{text|rich}}</div>
+    <div class="brand" data-layer-id="brand" data-layer-name="Brand"><img src="{{brandLogo}}" alt=""><span>{{brand}}</span></div>
+  </div>
+  <div class="note" data-hide-empty data-layer-id="note" data-layer-name="Note">{{note}}</div>
+</body>
+</html>
