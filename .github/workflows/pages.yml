@@ -1,5 +1,6 @@
 name: Publish index
-# After a merge: build index.json (the list that the promptpaint app searches) and publish it on GitHub Pages.
+# After a merge: build index.json (the list that the promptpaint app searches) and publish it on GitHub Pages,
+# with the search page of site/.
 # File addresses point to this exact commit, so a later change cannot alter an installed component.
 on:
   push:
@@ -33,6 +34,7 @@ jobs:
           dirs=(components/*/)
           [ ${#dirs[@]} -eq 0 ] || node _promptpaint/bin/promptpaint.js validate "${dirs[@]}"
           node _promptpaint/bin/promptpaint.js index components "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}" _site/index.json
+          cp -r site/. _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

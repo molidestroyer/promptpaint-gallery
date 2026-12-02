@@ -1,7 +1,8 @@
 name: Check components
 # Runs on each pull request. Deterministic checks only (no AI, no secrets):
 # valid manifest, category from the fixed list, no JavaScript, only https:/data: addresses,
-# no personal data or secrets, a thumbnail, and changes only inside components/.
+# no personal data or secrets, a thumbnail, changes only inside components/, and real renders
+# with a 2-word and a 10-word title on a light and a dark brand (promptpaint check).
 on:
   pull_request:
 
@@ -27,12 +28,15 @@ jobs:
         run: |
           bad=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" | grep -v '^components/' || true)
           if [ -n "$bad" ]; then echo "A component pull request can change only components/. Other files:"; echo "$bad"; exit 1; fi
-      - name: Validate every component
+      - name: Check every component (rules + renders)
+        env:
+          PROMPTPAINT_NO_SANDBOX: '1'
+          PROMPTPAINT_NO_UPDATE_CHECK: '1'
         run: |
           shopt -s nullglob
           dirs=(components/*/)
           [ ${#dirs[@]} -eq 0 ] && { echo "No components yet"; exit 0; }
-          node _promptpaint/bin/promptpaint.js validate "${dirs[@]}"
+          node _promptpaint/bin/promptpaint.js check "${dirs[@]}"
           for d in "${dirs[@]}"; do
             t="${d}thumb.jpg"
             [ -f "$t" ] || { echo "Missing $t"; exit 1; }
