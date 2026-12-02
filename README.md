@@ -3,7 +3,7 @@
 Components made by the [promptpaint](https://github.com/molidestroyer/promptpaint) community.
 The promptpaint app downloads the index of this repository and lets you search it by category, format and tag.
 
-> **Starter pack:** 28 components (offers, stories, closings, events, covers). Thumbnails use a free sample photo from Pexels (Pexels license) and example texts.
+> **Status: empty.** The app sends components here with one click in a later version.
 
 ## How a component gets here
 
