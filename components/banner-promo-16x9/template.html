@@ -21,7 +21,7 @@
   body:has(.photo img[src=""]) { grid-template-columns: 1fr; }
   .panel { background: var(--pp-primary); color: var(--pp-on-primary); padding: 110px 100px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
   .kicker { align-self: flex-start; background: var(--pp-accent); color: var(--pp-on-accent); font-size: 30px; }
-  .title { font-size: 116px; }
+  .title { font-size: calc(116px * var(--pp-fit-title, 1)); }
   .title em { color: inherit; background: var(--pp-accent); color: var(--pp-on-accent); padding: 0 16px; border-radius: 16px; }
   .text { font-size: 40px; opacity: .92; line-height: 1.3; }
   .cta { align-self: flex-start; background: var(--pp-surface); color: var(--pp-on-surface); border-radius: 999px; padding: 24px 56px; font-size: 42px; font-weight: 800; }

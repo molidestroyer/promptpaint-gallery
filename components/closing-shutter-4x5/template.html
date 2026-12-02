@@ -22,7 +22,7 @@
   .cords::before, .cords::after { content: ''; position: absolute; top: 0; width: 6px; height: 190px; background: var(--pp-text); }
   .cords::before { left: 60px; rotate: 18deg; transform-origin: top; } .cords::after { right: 60px; rotate: -18deg; transform-origin: top; }
   .sign { width: 880px; min-height: 620px; justify-content: center; background: var(--pp-surface); color: var(--pp-on-surface); border: 10px solid var(--pp-primary); border-radius: 30px; padding: 60px 50px; text-align: center; display: flex; flex-direction: column; gap: 26px; box-shadow: var(--pp-shadow); rotate: -2deg; }
-  .title { font-size: 120px; }
+  .title { font-size: calc(120px * var(--pp-fit-sign, 1)); }
   .text { font-size: 46px; font-weight: 700; }
   .note { margin-top: 70px; background: var(--pp-bg); color: var(--pp-text); border-radius: 999px; padding: 16px 38px; font-size: 32px; font-weight: 700; }
   .brand { justify-content: center; font-size: 30px; }

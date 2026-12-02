@@ -18,7 +18,7 @@
   .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
   .brand.pill:has(img[src=""]) { padding-left: 26px; }
   body { padding: 84px 72px 72px; display: grid; grid-template-rows: auto 1fr auto; gap: 44px; background: linear-gradient(175deg, var(--pp-bg), var(--pp-bg-2)); }
-  .title { font-size: 92px; }
+  .title { font-size: calc(92px * var(--pp-fit-title, 1)); }
   .mid { display: grid; grid-template-columns: 1fr 440px; gap: 40px; min-height: 0; }
   body:has(.photo img[src=""]) .mid { grid-template-columns: 1fr; }
   .specs { display: flex; flex-direction: column; gap: 20px; justify-content: center; counter-reset: n; }

@@ -21,7 +21,7 @@
   .topbar { position: absolute; top: 90px; left: 70px; right: 70px; display: flex; align-items: center; justify-content: space-between; }
   .topbar .brand { font-size: 30px; }
   body { display: flex; flex-direction: column; gap: 40px; background: linear-gradient(180deg, var(--pp-bg), var(--pp-bg-2)); padding-top: 200px; }
-  .title { font-size: 92px; }
+  .title { font-size: calc(92px * var(--pp-fit-title, 1)); }
   .card { flex: 1; background: var(--pp-surface); color: var(--pp-on-surface); border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--pp-shadow); }
   .photo { flex: 0 0 520px; }
   .card:has(.photo img[src=""]) .photo { display: none; }

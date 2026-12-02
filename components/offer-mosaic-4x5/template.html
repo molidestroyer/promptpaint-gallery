@@ -18,7 +18,7 @@
   .brand.pill { background: rgba(0,0,0,.55); color: #fff !important; text-shadow: none !important; padding: 10px 26px 10px 10px; border-radius: 999px; }
   .brand.pill:has(img[src=""]) { padding-left: 26px; }
   body { padding: 72px; display: flex; flex-direction: column; gap: 36px; background: linear-gradient(170deg, var(--pp-bg), var(--pp-bg-2)); }
-  .title { font-size: 92px; }
+  .title { font-size: calc(92px * var(--pp-fit-title, 1)); }
   .grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; min-height: 0; }
   .cell { border-radius: 32px; overflow: hidden; background: var(--pp-surface); box-shadow: var(--pp-shadow); }
   .cell:has(img[src=""]) { display: none; }
@@ -27,7 +27,7 @@
   .grid:has(.cell:nth-child(1) img[src=""]) { display: none; }
   .foot { display: flex; align-items: center; justify-content: space-between; }
   body:has(.cell:first-child img[src=""]) { justify-content: center; }
-  body:has(.cell:first-child img[src=""]) .title { font-size: 150px; }
+  body:has(.cell:first-child img[src=""]) .title { font-size: calc(150px * var(--pp-fit-title, 1)); }
   .price { background: var(--pp-accent); color: var(--pp-on-accent); font-size: 40px; }
   .foot .brand { font-size: 30px; }
 </style>

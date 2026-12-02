@@ -24,8 +24,8 @@
   .kicker { background: var(--pp-accent); color: var(--pp-on-accent); font-size: 30px; }
   .bottom { position: absolute; left: 72px; right: 72px; bottom: 80px; display: flex; flex-direction: column; gap: 28px; color: #fff; }
   body:has(.photo img[src=""]) .bottom { color: var(--pp-text); }
-  .title { font-size: 120px; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
-  body:has(.photo img[src=""]) .title { text-shadow: none; font-size: 150px; }
+  .title { font-size: calc(120px * var(--pp-fit-title, 1)); text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  body:has(.photo img[src=""]) .title { text-shadow: none; font-size: calc(150px * var(--pp-fit-title, 1)); }
   .row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   .price { background: var(--pp-primary); color: var(--pp-on-primary); border-radius: 999px; padding: 16px 44px; font-family: var(--pp-font-heading); font-size: 58px; font-weight: 900; }
   .note { font-size: 34px; font-weight: 600; opacity: .9; }

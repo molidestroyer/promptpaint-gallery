@@ -27,8 +27,8 @@
   .stage img { position: relative; max-width: 78%; max-height: 78%; object-fit: contain; filter: drop-shadow(0 40px 40px rgba(0,0,0,.35)); }
   body:has(.stage img[src=""]) { justify-content: center; }
   body:has(.stage img[src=""]) .stage { height: 300px; }
-  body:has(.stage img[src=""]) .title { font-size: 170px; }
-  .title { font-size: 120px; }
+  body:has(.stage img[src=""]) .title { font-size: calc(170px * var(--pp-fit-title, 1)); }
+  .title { font-size: calc(120px * var(--pp-fit-title, 1)); }
   .price { background: var(--pp-primary); color: var(--pp-on-primary); border-radius: 999px; padding: 18px 56px; font-family: var(--pp-font-heading); font-size: 80px; font-weight: 900; }
 </style>
 </head>

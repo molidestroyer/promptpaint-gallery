@@ -21,7 +21,7 @@
   .rays { position: absolute; inset: -30%; background: repeating-conic-gradient(from 0deg at 50% 38%, var(--pp-accent-soft) 0deg 7deg, transparent 7deg 18deg); }
   .medal { position: relative; width: 380px; height: 380px; border-radius: 50%; background: var(--pp-accent); color: var(--pp-on-accent); display: flex; align-items: center; justify-content: center; font-size: 190px; box-shadow: var(--pp-shadow), 0 0 0 18px var(--pp-surface), 0 0 0 26px var(--pp-accent); }
   .kicker { position: relative; background: var(--pp-primary); color: var(--pp-on-primary); font-size: 30px; }
-  .title { position: relative; font-size: 104px; }
+  .title { position: relative; font-size: calc(104px * var(--pp-fit-title, 1)); }
   .text { position: relative; font-size: 40px; color: var(--pp-muted); }
   .brand { position: relative; font-size: 30px; }
 </style>

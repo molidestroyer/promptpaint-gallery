@@ -23,7 +23,7 @@
   body { display: flex; flex-direction: column; padding: 0 0 260px; }
   .block { background: var(--pp-primary); color: var(--pp-on-primary); padding: 220px 70px 70px; display: flex; flex-direction: column; gap: 26px; }
   .kicker { font-size: 32px; font-weight: 800; letter-spacing: 5px; opacity: .9; }
-  .title { font-size: 190px; letter-spacing: -6px; line-height: .9; }
+  .title { font-size: calc(190px * var(--pp-fit-title, 1)); letter-spacing: -6px; line-height: .9; }
   .title em { color: inherit; font-style: italic; }
   .photo { flex: 1; min-height: 0; }
   body:has(.photo img[src=""]) .photo { background: var(--pp-accent-soft); }

@@ -25,7 +25,7 @@
   .band { position: absolute; left: -100px; right: -100px; top: 190px; height: 760px; background: var(--pp-primary); rotate: -6deg; transform-origin: center; }
   .content { position: absolute; left: 80px; right: 80px; top: 260px; display: flex; flex-direction: column; gap: 30px; color: var(--pp-on-primary); }
   .kicker { align-self: flex-start; background: var(--pp-accent); color: var(--pp-on-accent); font-size: 30px; }
-  .title { font-size: 128px; }
+  .title { font-size: calc(128px * var(--pp-fit-title, 1)); }
   .title em { color: inherit; text-decoration: underline; text-decoration-color: var(--pp-accent); text-decoration-thickness: 14px; text-underline-offset: 10px; }
   .text { position: absolute; left: 70px; right: 70px; bottom: 290px; background: var(--pp-surface); color: var(--pp-on-surface); border-radius: 26px; padding: 26px 34px; font-size: 40px; font-weight: 700; box-shadow: var(--pp-shadow); }
   .topbar .brand { position: relative; z-index: 2; }

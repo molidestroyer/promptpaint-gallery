@@ -23,9 +23,9 @@
   body { display: flex; flex-direction: column; gap: 36px; background: linear-gradient(180deg, var(--pp-bg), var(--pp-bg-2)); padding-top: 190px; }
   .photo { flex: 1; min-height: 0; border-radius: 44px; overflow: hidden; box-shadow: var(--pp-shadow); }
   body:has(.photo img[src=""]) .photo { display: none; }
-  .title { font-size: 100px; }
+  .title { font-size: calc(100px * var(--pp-fit-title, 1)); }
   body:has(.photo img[src=""]) { justify-content: center; gap: 60px; }
-  body:has(.photo img[src=""]) .title { font-size: 160px; }
+  body:has(.photo img[src=""]) .title { font-size: calc(160px * var(--pp-fit-title, 1)); }
   .cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; }
   .col { border-radius: 36px; padding: 34px; display: flex; flex-direction: column; gap: 10px; }
   .b { background: var(--pp-surface); color: var(--pp-on-surface); }

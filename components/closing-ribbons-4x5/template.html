@@ -22,7 +22,7 @@
   .r1 { top: 170px; rotate: -8deg; background: var(--pp-accent); color: var(--pp-on-accent); }
   .r2 { bottom: 170px; rotate: 6deg; background: var(--pp-primary); color: var(--pp-on-primary); }
   .card { position: relative; width: 820px; background: var(--pp-surface); color: var(--pp-on-surface); border-radius: 44px; padding: 70px 60px; text-align: center; display: flex; flex-direction: column; gap: 30px; align-items: center; box-shadow: var(--pp-shadow); }
-  .title { font-size: 96px; }
+  .title { font-size: calc(96px * var(--pp-fit-title, 1)); }
   .text { font-size: 40px; font-weight: 600; }
   .brand { font-size: 30px; }
 </style>

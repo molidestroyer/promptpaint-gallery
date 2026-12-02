@@ -19,7 +19,7 @@
   .brand.pill:has(img[src=""]) { padding-left: 26px; }
   body { padding: 90px 80px 80px; display: flex; flex-direction: column; gap: 46px; background: linear-gradient(170deg, var(--pp-bg), var(--pp-bg-2)); }
   .kicker { align-self: flex-start; background: var(--pp-accent); color: var(--pp-on-accent); font-size: 28px; }
-  .title { font-size: 96px; }
+  .title { font-size: calc(96px * var(--pp-fit-title, 1)); }
   .cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; flex: 1; }
   .col { border-radius: 40px; padding: 44px 40px; display: flex; flex-direction: column; justify-content: space-between; }
   .before { background: var(--pp-surface); color: var(--pp-on-surface); box-shadow: var(--pp-shadow); }
