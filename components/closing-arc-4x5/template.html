@@ -20,10 +20,10 @@
   body { padding: 120px 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 36px; background: linear-gradient(180deg, var(--pp-bg), var(--pp-bg-2)); overflow: hidden; }
   .sun { position: absolute; left: 50%; bottom: -440px; width: 1300px; height: 1000px; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, var(--pp-accent), var(--pp-primary)); box-shadow: 0 0 0 40px var(--pp-accent-soft), 0 0 0 90px color-mix(in srgb, var(--pp-accent-soft) 50%, transparent); }
   .kicker { position: relative; font-size: 30px; font-weight: 800; letter-spacing: 4px; color: var(--pp-accent-text); }
-  .title { position: relative; font-size: 120px; }
+  .title { position: relative; font-size: calc(120px * var(--pp-fit-title, 1)); }
   .text { position: relative; font-size: 40px; color: var(--pp-muted); }
   .brand { position: absolute; bottom: 90px; left: 50%; translate: -50% 0; font-size: 34px; }
-  .title { font-size: 140px; }
+  .title { font-size: calc(140px * var(--pp-fit-title, 1)); }
 </style>
 </head>
 <body>

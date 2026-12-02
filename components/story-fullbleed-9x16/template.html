@@ -26,7 +26,7 @@
   .bottom { position: absolute; left: 70px; right: 70px; bottom: 280px; display: flex; flex-direction: column; gap: 30px; color: #fff; }
   body:has(.photo img[src=""]) .bottom { color: var(--pp-text); }
   .chip.c { align-self: flex-start; background: var(--pp-accent); color: var(--pp-on-accent); font-size: 30px; }
-  .title { font-size: 140px; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  .title { font-size: calc(140px * var(--pp-fit-title, 1)); text-shadow: 0 6px 30px rgba(0,0,0,.35); }
   .text { font-size: 44px; font-weight: 600; }
 
 </style>

@@ -21,7 +21,7 @@
   .card { position: relative; height: 100%; background: var(--pp-surface); color: var(--pp-on-surface); border-radius: 28px; box-shadow: var(--pp-shadow); padding: 90px 80px; display: flex; flex-direction: column; justify-content: center; gap: 36px; outline: 4px dashed var(--pp-line); outline-offset: -26px; }
   .stamp { position: absolute; top: 60px; right: 60px; width: 170px; height: 200px; background: var(--pp-accent-soft); border: 6px dotted var(--pp-accent); display: flex; align-items: center; justify-content: center; font-size: 100px; rotate: 6deg; }
   .kicker { font-size: 28px; font-weight: 800; letter-spacing: 4px; color: var(--pp-accent-text); }
-  .title { font-size: 104px; }
+  .title { font-size: calc(104px * var(--pp-fit-title, 1)); }
   .text { font-size: 42px; line-height: 1.4; max-width: 800px; }
   .sig { font-size: 40px; font-weight: 700; font-style: italic; }
   .brand { font-size: 28px; }

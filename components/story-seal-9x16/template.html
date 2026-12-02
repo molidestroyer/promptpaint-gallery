@@ -21,7 +21,7 @@
   .seal { width: 620px; height: 620px; border-radius: 50%; background: var(--pp-surface); color: var(--pp-on-surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; box-shadow: var(--pp-shadow), 0 0 0 20px color-mix(in srgb, var(--pp-surface) 35%, transparent); }
   .seal img { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; }
   .seal span { font-family: var(--pp-font-heading); font-size: 56px; font-weight: 900; max-width: 480px; }
-  .title { font-size: 110px; }
+  .title { font-size: calc(110px * var(--pp-fit-title, 1)); }
   .title em { color: inherit; text-decoration: underline; text-decoration-thickness: 10px; text-underline-offset: 10px; }
   .link { background: var(--pp-primary); color: var(--pp-on-primary); border-radius: 999px; padding: 26px 60px; font-size: 46px; font-weight: 800; }
 </style>

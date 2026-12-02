@@ -21,7 +21,7 @@
   .side { background: var(--pp-primary); color: var(--pp-on-primary); display: flex; align-items: center; justify-content: center; font-size: 240px; }
   .main { padding: 90px 70px; display: flex; flex-direction: column; justify-content: center; gap: 36px; background: linear-gradient(170deg, var(--pp-bg), var(--pp-bg-2)); }
   .kicker { align-self: flex-start; background: var(--pp-accent-soft); color: var(--pp-accent-text); font-size: 26px; }
-  .title { font-size: 92px; }
+  .title { font-size: calc(92px * var(--pp-fit-title, 1)); }
   .text { font-size: 38px; color: var(--pp-muted); line-height: 1.35; }
   .link { align-self: flex-start; background: var(--pp-accent); color: var(--pp-on-accent); border-radius: 999px; padding: 18px 40px; font-size: 36px; font-weight: 800; }
   .brand { font-size: 28px; margin-top: 30px; }

@@ -24,7 +24,7 @@
   .kicker { font-size: 30px; letter-spacing: 10px; font-weight: 600; color: var(--pp-accent-text); }
   .arch { width: 720px; flex: 1; min-height: 0; border-radius: 360px 360px 24px 24px; overflow: hidden; border: 6px solid var(--pp-accent); box-shadow: var(--pp-shadow); }
   body:has(.arch img[src=""]) .arch { background: var(--pp-accent-soft); }
-  .title { font-size: 120px; font-weight: 700; letter-spacing: -2px; }
+  .title { font-size: calc(120px * var(--pp-fit-title, 1)); font-weight: 700; letter-spacing: -2px; }
   .rule { width: 120px; height: 3px; background: var(--pp-accent); }
   .row { display: flex; align-items: center; gap: 30px; }
   .price { font-family: var(--pp-font-heading); font-size: 80px; font-weight: 800; }

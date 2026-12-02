@@ -20,7 +20,7 @@
   body { display: grid; grid-template-rows: auto 1fr; }
   .top { padding: 80px 80px 50px; display: flex; flex-direction: column; gap: 26px; background: var(--pp-bg); }
   .tag { align-self: flex-start; background: var(--pp-accent-soft); color: var(--pp-accent-text); font-size: 26px; }
-  .title { font-size: 96px; }
+  .title { font-size: calc(96px * var(--pp-fit-title, 1)); }
   .text { font-size: 36px; color: var(--pp-muted); line-height: 1.35; max-width: 860px; }
   .photo { position: relative; background: var(--pp-surface); }
   body:has(.photo img[src=""]) .photo { background: var(--pp-accent-soft); }

@@ -25,7 +25,7 @@
   .bg img { filter: blur(26px) saturate(1.1); }
   .shade { position: absolute; inset: 0; background: color-mix(in srgb, var(--pp-bg) 72%, transparent); }
   .mark { position: relative; font-family: Georgia, serif; font-size: 300px; line-height: .5; color: var(--pp-accent); height: 120px; }
-  .quote { position: relative; font-size: 120px; line-height: 1.05; }
+  .quote { position: relative; font-size: calc(120px * var(--pp-fit-quote, 1)); line-height: 1.05; }
   .stars { position: relative; font-size: 56px; color: var(--pp-accent-text); letter-spacing: 8px; }
   .author { position: relative; font-size: 44px; font-weight: 700; }
 </style>
