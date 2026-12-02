@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "categories": {
+    "offer": {
+      "code": "OFR",
+      "label": "Offers",
+      "description": "A product or a service with a price, a discount or a deal."
+    },
+    "cover": {
+      "code": "CVR",
+      "label": "Covers",
+      "description": "The first image: YouTube covers, web banners, story hooks."
+    },
+    "carousel": {
+      "code": "CRS",
+      "label": "Carousels",
+      "description": "Slides made to go together: cover, body and call to action."
+    },
+    "announcement": {
+      "code": "ANN",
+      "label": "Announcements",
+      "description": "News, openings, thanks, closings and opening hours."
+    },
+    "event": {
+      "code": "EVT",
+      "label": "Events",
+      "description": "Workshops, launches and dates to remember."
+    },
+    "quote": {
+      "code": "QTE",
+      "label": "Quotes",
+      "description": "Reviews, testimonials and quotes."
+    },
+    "real-estate": {
+      "code": "RES",
+      "label": "Real estate",
+      "description": "Homes for sale or rent."
+    },
+    "food": {
+      "code": "FOD",
+      "label": "Food",
+      "description": "Restaurants, menus and dishes."
+    },
+    "education": {
+      "code": "EDU",
+      "label": "Tips",
+      "description": "Tips, steps, lists and how-tos."
+    },
+    "other": {
+      "code": "OTH",
+      "label": "Other",
+      "description": "Anything else."
+    }
+  },
+  "sectors": {
+    "general": {
+      "label": "General"
+    },
+    "retail": {
+      "label": "Shops and e-commerce"
+    },
+    "services": {
+      "label": "Local services (plumbing, cleaning…)"
+    },
+    "real-estate": {
+      "label": "Real estate"
+    },
+    "food": {
+      "label": "Food and restaurants"
+    },
+    "beauty": {
+      "label": "Beauty and hair"
+    },
+    "health": {
+      "label": "Health and pharmacy"
+    },
+    "fitness": {
+      "label": "Fitness and sport"
+    },
+    "fashion": {
+      "label": "Fashion"
+    },
+    "education": {
+      "label": "Education and courses"
+    },
+    "events": {
+      "label": "Events and venues"
+    },
+    "tech": {
+      "label": "Tech and apps"
+    },
+    "travel": {
+      "label": "Travel and tourism"
+    },
+    "creators": {
+      "label": "Creators and personal brands"
+    }
+  },
+  "tags": [
+    "award",
+    "badge",
+    "banner",
+    "black-friday",
+    "bold",
+    "boutique",
+    "brand",
+    "calendar",
+    "calm",
+    "carousel",
+    "celebration",
+    "channel",
+    "checklist",
+    "christmas",
+    "closed",
+    "closing",
+    "code",
+    "collection",
+    "comparison",
+    "coupon",
+    "cover",
+    "date",
+    "discount",
+    "editorial",
+    "elegant",
+    "event",
+    "fashion",
+    "features",
+    "follow",
+    "giveaway",
+    "glass",
+    "goodnight",
+    "grid",
+    "headline",
+    "holiday",
+    "hook",
+    "horizontal",
+    "hours",
+    "instagram",
+    "launch",
+    "list",
+    "menu",
+    "milestone",
+    "minimal",
+    "modern",
+    "news",
+    "opening-hours",
+    "photo",
+    "photos",
+    "playful",
+    "postcard",
+    "premium",
+    "price",
+    "product",
+    "promo",
+    "quote",
+    "receipt",
+    "review",
+    "sale",
+    "shop",
+    "simple",
+    "specs",
+    "spotlight",
+    "square",
+    "steps",
+    "story",
+    "summary",
+    "summer",
+    "tech",
+    "testimonial",
+    "text",
+    "thanks",
+    "tips",
+    "warm",
+    "web",
+    "workshop"
+  ],
+  "retiredCodes": []
+}

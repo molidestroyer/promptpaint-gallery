@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: promptpaint app (install, chat, editor)
+    url: https://github.com/molidestroyer/promptpaint/issues
+    about: Problems with the app itself go to the promptpaint repository.

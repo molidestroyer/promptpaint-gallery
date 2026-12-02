@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "code": "OFR-006",
+  "name": "Offer: editorial split",
+  "description": "Post split in two: an editorial block on top (tag, big title with an accent word, short text) and the photo below with a price sticker.",
+  "format": "4:5",
+  "category": "offer",
+  "tags": [
+    "editorial",
+    "product",
+    "price",
+    "instagram"
+  ],
+  "params": [
+    {
+      "key": "tag",
+      "label": "Tag",
+      "example": "EDITOR PICK",
+      "max": 20
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Light, warm,|*made to last*",
+      "max": 48
+    },
+    {
+      "key": "text",
+      "label": "Short text",
+      "example": "Hand-made in small batches with natural wool.",
+      "max": 110
+    },
+    {
+      "key": "image",
+      "label": "Photo (a scene or product; NOT the logo)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "price",
+      "label": "Price sticker",
+      "example": "59 €",
+      "max": 10
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "sectors": [
+    "retail",
+    "services"
+  ],
+  "author": "molidestroyer",
+  "version": "1.0.0",
+  "license": "MIT"
+}

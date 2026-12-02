@@ -30,11 +30,10 @@ jobs:
           node-version: 24
       - run: npm ci --prefix _promptpaint
       - run: |
-          shopt -s nullglob
-          dirs=(components/*/)
-          [ ${#dirs[@]} -eq 0 ] || node _promptpaint/bin/promptpaint.js validate "${dirs[@]}"
-          node _promptpaint/bin/promptpaint.js index components "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}" _site/index.json
+          node _promptpaint/bin/promptpaint.js gallery lint .
+          node _promptpaint/bin/promptpaint.js gallery index . "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}" _site/index.json
           cp -r site/. _site/
+          mkdir -p _site/schema && cp schema/manifest.schema.json _site/schema/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

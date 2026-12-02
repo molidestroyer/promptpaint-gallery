@@ -1,0 +1,12 @@
+# Labels added automatically to pull requests (actions/labeler).
+offer: [{ changed-files: [{ any-glob-to-any-file: 'components/offer/**' }] }]
+cover: [{ changed-files: [{ any-glob-to-any-file: 'components/cover/**' }] }]
+carousel: [{ changed-files: [{ any-glob-to-any-file: 'components/carousel/**' }] }]
+announcement: [{ changed-files: [{ any-glob-to-any-file: 'components/announcement/**' }] }]
+event: [{ changed-files: [{ any-glob-to-any-file: 'components/event/**' }] }]
+quote: [{ changed-files: [{ any-glob-to-any-file: 'components/quote/**' }] }]
+real-estate: [{ changed-files: [{ any-glob-to-any-file: 'components/real-estate/**' }] }]
+food: [{ changed-files: [{ any-glob-to-any-file: 'components/food/**' }] }]
+education: [{ changed-files: [{ any-glob-to-any-file: 'components/education/**' }] }]
+other: [{ changed-files: [{ any-glob-to-any-file: 'components/other/**' }] }]
+taxonomy: [{ changed-files: [{ any-glob-to-any-file: ['taxonomy.json', 'collections/**'] }] }]

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "code": "ANN-011",
+  "name": "Story: headline block",
+  "description": "Editorial story: a big color block on top with a small line and a giant headline, the photo below and a short caption.",
+  "format": "9:16",
+  "category": "announcement",
+  "tags": [
+    "story",
+    "editorial",
+    "headline",
+    "news"
+  ],
+  "params": [
+    {
+      "key": "kicker",
+      "label": "Small line",
+      "example": "WHAT IS NEW",
+      "max": 20
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Open on|*Sundays*",
+      "max": 30
+    },
+    {
+      "key": "image",
+      "label": "Photo (a scene or product; NOT the logo)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "text",
+      "label": "Caption",
+      "example": "From 10:00 to 14:00, all December.",
+      "max": 70
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "sectors": [
+    "general"
+  ],
+  "author": "molidestroyer",
+  "version": "1.0.0",
+  "license": "MIT"
+}

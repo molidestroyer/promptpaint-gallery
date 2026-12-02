@@ -1,20 +1,43 @@
 # promptpaint gallery
 
-Components made by the [promptpaint](https://github.com/molidestroyer/promptpaint) community.
-The promptpaint app downloads the index of this repository and lets you search it by category, format and tag.
+Free social media templates that the [promptpaint](https://github.com/molidestroyer/promptpaint) AI fills **in your brand**.
+Search them on the **[gallery page](https://molidestroyer.github.io/promptpaint-gallery/)**, or ask your AI:
+*"search the gallery for a price story"* or *"install OFR-009"*.
 
-> **Starter pack:** 28 components (offers, stories, closings, events, covers). Thumbnails use a free sample photo from Pexels (Pexels license) and example texts.
+## How it is organized
 
-## How a component gets here
+```
+components/<category>/<id>/     one template: manifest.json · template.html · thumb.jpg
+taxonomy.json                   categories (with their code letters), sectors and allowed tags
+collections/<pack>.json         curated packs: a name and a list of codes
+schema/manifest.schema.json     the format of manifest.json
+```
 
-1. In promptpaint you make a design that you like and you click **Share**.
-2. The AI on your computer cleans the design: it changes your texts and photos into fields, and proposes a category and tags. You confirm them.
-3. promptpaint opens a pull request to this repository from your GitHub account. Your token stays in your computer (`gh` keeps it in the system keychain).
-4. The checks of the pull request validate the component: valid `manifest.json`, a category from the fixed list, no JavaScript, no secrets and no personal data. The checks do not use an AI.
-5. After the merge, the index and the thumbnails are published for the app.
+Every template has a short, stable **code**: 3 letters of its category and a number. The index
+([index.json](https://molidestroyer.github.io/promptpaint-gallery/index.json)) resolves a code to its folder,
+so the app and the AI know exactly where to go.
 
-Each component is a folder `components/<id>/` with `manifest.json` and `template.html`.
-The rules are the same as in the [promptpaint README](https://github.com/molidestroyer/promptpaint#make-a-component).
+| Category | Code | Folder |
+|---|---|---|
+| Offers | `OFR-…` | `components/offer/` |
+| Covers | `CVR-…` | `components/cover/` |
+| Carousels | `CRS-…` | `components/carousel/` |
+| Announcements | `ANN-…` | `components/announcement/` |
+| Events | `EVT-…` | `components/event/` |
+| Quotes | `QTE-…` | `components/quote/` |
+| Real estate | `RES-…` | `components/real-estate/` |
+| Food | `FOD-…` | `components/food/` |
+| Tips | `EDU-…` | `components/education/` |
+| Other | `OTH-…` | `components/other/` |
+
+Packs: `starter` (all 28 first templates), `stories`, `prices`, `closings`.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: from promptpaint, say *"share this design with the community"*.
+Every pull request is checked automatically, with no AI and no secrets: folder and category, code, taxonomy, duplicates,
+thumbnail, no JavaScript, no personal data, and real renders with a short and a long title on a light and a dark brand.
+Labels per category are added automatically. The maintainer reviews and merges.
 
 ## Support
 
@@ -22,4 +45,5 @@ The rules are the same as in the [promptpaint README](https://github.com/molides
 
 ## License
 
-[MIT](LICENSE). When you send a component, you agree to share it under this license.
+[MIT](LICENSE). Thumbnails use a free sample photo from Pexels (Pexels license) and example texts.
+When you send a template, you agree to share it under the MIT license.

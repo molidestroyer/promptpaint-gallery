@@ -1,0 +1,16 @@
+name: Label
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+# pull_request_target runs this file from main (not from the pull request) and checks out no code from it:
+# it only reads the list of changed files to add labels. Safe for pull requests from forks.
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/labeler@v5

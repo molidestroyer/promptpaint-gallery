@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "code": "ANN-003",
+  "name": "Closing: day receipt",
+  "description": "Closing post as a shop receipt: a paper strip with jagged ends, a heading, up to five lines of the day and a total, plus a thank-you line.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "closing",
+    "summary",
+    "receipt",
+    "shop"
+  ],
+  "params": [
+    {
+      "key": "kicker",
+      "label": "Heading",
+      "example": "TODAY AT THE SHOP",
+      "max": 26
+    },
+    {
+      "key": "lines",
+      "label": "Lines, separated by | (max 5)",
+      "example": "3 new arrivals|1 flash offer|12 happy customers",
+      "max": 160
+    },
+    {
+      "key": "total",
+      "label": "Total line",
+      "example": "TOTAL: a great day",
+      "max": 34
+    },
+    {
+      "key": "text",
+      "label": "Thank-you line",
+      "example": "Thank you for your visit!",
+      "max": 50
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "sectors": [
+    "retail",
+    "food"
+  ],
+  "author": "molidestroyer",
+  "version": "1.0.0",
+  "license": "MIT"
+}

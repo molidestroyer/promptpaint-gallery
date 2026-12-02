@@ -1,0 +1,16 @@
+name: A template has a problem
+description: Cut text, bad colors, a broken layout, or a request to remove a template.
+labels: [template-problem]
+body:
+  - type: input
+    id: code
+    attributes:
+      label: Code of the template
+      placeholder: OFR-003
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Which texts and which brand colors did you use? A screenshot helps (no personal data).
+    validations: { required: true }

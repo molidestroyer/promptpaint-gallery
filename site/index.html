@@ -46,6 +46,9 @@
   .meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
   .pill { background: var(--panel2); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
   .pill.cat { color: var(--accent2); }
+  .pill.code { background: var(--accent); color: #fff; font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .chip.pack { border-style: dashed; }
+  .chip.pack.on { border-style: solid; }
   .empty { color: var(--muted); padding: 40px 0; }
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
   .modal.show { display: flex; }
@@ -90,11 +93,13 @@
   <p class="lead" lang="es">Ofertas, stories, carruseles, portadas y eventos. Cada plantilla toma tus colores, fuentes y logo, y aguanta textos cortos o largos. Pide a Claude que instale una, o deja que busque aquí por ti.</p>
   <div class="search">
     <input id="q" type="search" autocomplete="off" placeholder="Search: price, quote, closed, event…" aria-label="Search">
+    <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
     <select id="format" aria-label="Format">
       <option value="">All formats</option><option value="4:5">4:5 · post</option><option value="9:16">9:16 · story</option>
       <option value="1:1">1:1 · square</option><option value="16:9">16:9 · cover</option>
     </select>
   </div>
+  <div class="chips" id="packs"></div>
   <div class="chips" id="cats"></div>
   <div class="tags" id="tags"></div>
 </div></header>
@@ -128,14 +133,14 @@
 <script>
   // Everything happens in the browser: index.json is published next to this page by the gallery workflow.
   const T = {
-    en: { all: 'All', results: (n) => `${n} template${n === 1 ? '' : 's'}`, none: 'Nothing found. Try another word.', install: 'Copy the request for Claude', copied: 'Copied ✓', fields: 'Fields', source: 'Source', by: 'by', ask: (id) => `Install the promptpaint template ${id} and use it for my next post.` },
-    es: { all: 'Todas', results: (n) => `${n} plantilla${n === 1 ? '' : 's'}`, none: 'No hay resultados. Prueba otra palabra.', install: 'Copiar la petición para Claude', copied: 'Copiado ✓', fields: 'Campos', source: 'Código', by: 'de', ask: (id) => `Instala la plantilla de promptpaint ${id} y úsala para mi próximo post.` },
+    en: { all: 'All', results: (n) => `${n} template${n === 1 ? '' : 's'}`, none: 'Nothing found. Try another word.', install: 'Copy the request for Claude', copied: 'Copied ✓', fields: 'Fields', source: 'Source', by: 'by', ask: (c) => `Install the promptpaint template ${c} and use it for my next post.`, packs: 'Packs', sectors: 'All sectors' },
+    es: { all: 'Todas', results: (n) => `${n} plantilla${n === 1 ? '' : 's'}`, none: 'No hay resultados. Prueba otra palabra.', install: 'Copiar la petición para Claude', copied: 'Copiado ✓', fields: 'Campos', source: 'Código', by: 'de', ask: (c) => `Instala la plantilla de promptpaint ${c} y úsala para mi próximo post.`, packs: 'Packs', sectors: 'Todos los sectores' },
   };
   const CAT = { en: { offer: 'Offers', cover: 'Covers', carousel: 'Carousels', announcement: 'Announcements', event: 'Events', quote: 'Quotes', 'real-estate': 'Real estate', food: 'Food', education: 'Education', other: 'Other' },
                 es: { offer: 'Ofertas', cover: 'Portadas', carousel: 'Carruseles', announcement: 'Anuncios', event: 'Eventos', quote: 'Citas', 'real-estate': 'Inmobiliaria', food: 'Comida', education: 'Educación', other: 'Otras' } };
   const html = document.documentElement, $ = (id) => document.getElementById(id);
   let lang = localStorage.getItem('pp-lang') || (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en');
-  let items = [], cat = '', tag = '';
+  let items = [], cols = [], tax = null, cat = '', tag = '', pack = '';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
 
@@ -143,17 +148,22 @@
     lang = l; html.className = l; html.lang = l; $('lang').textContent = l === 'en' ? 'ES' : 'EN'; localStorage.setItem('pp-lang', l);
     $('q').placeholder = l === 'en' ? 'Search: price, quote, closed, event…' : 'Busca: precio, cita, cerrado, evento…';
     $('format').options[0].textContent = l === 'en' ? 'All formats' : 'Todos los formatos';
+    $('sector').options[0].textContent = T[l].sectors;
     draw();
   }
   // Same scoring as the app (src/gallery.ts): name 3, tag 2, description 1 per word.
   function score(e, words) {
-    const name = e.name.toLowerCase(), tags = e.tags.join(' '), text = `${e.description} ${e.category} ${e.id}`.toLowerCase();
+    const name = e.name.toLowerCase(), tags = [...e.tags, ...(e.sectors || [])].join(' '), text = `${e.description} ${e.category} ${e.id}`.toLowerCase();
+    if (words.some((w) => w === (e.code || '').toLowerCase() || w === e.id)) return 100;
     return words.reduce((s, w) => s + (name.includes(w) ? 3 : 0) + (tags.includes(w) ? 2 : 0) + (text.includes(w) ? 1 : 0), 0);
   }
   function draw() {
     const words = $('q').value.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
     const fmt = $('format').value;
-    const base = items.filter((e) => (!fmt || e.format === fmt) && (!tag || e.tags.includes(tag)));
+    const sector = $('sector').value;
+    const packCodes = pack ? (cols.find((c) => c.id === pack) || { codes: [] }).codes : null;
+    $('packs').innerHTML = cols.map((c) => `<button class="chip pack${c.id === pack ? ' on' : ''}" data-pack="${esc(c.id)}" title="${esc(c.description)}">📦 ${esc(c.name)}<small>${c.codes.length}</small></button>`).join('');
+    const base = items.filter((e) => (!fmt || e.format === fmt) && (!tag || e.tags.includes(tag)) && (!sector || (e.sectors || []).includes(sector)) && (!packCodes || packCodes.includes(e.code)));
     const cats = [...new Set(items.map((e) => e.category))].sort();
     $('cats').innerHTML = [['', T[lang].all, base.length], ...cats.map((c) => [c, CAT[lang][c] || c, base.filter((e) => e.category === c).length])]
       .map(([c, label, n]) => `<button class="chip${c === cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(label)}<small>${n}</small></button>`).join('');
@@ -166,20 +176,21 @@
       .sort((a, b) => b.s - a.s || a.e.name.localeCompare(b.e.name)).map((x) => x.e);
     $('count').textContent = T[lang].results(list.length);
     $('grid').innerHTML = list.length ? list.map((e) => `<div class="card" data-id="${esc(e.id)}"><div class="img"><img loading="lazy" src="${esc(e.thumbnail)}" alt="${esc(e.name)}"></div>
-      <div class="body"><h3>${esc(e.name)}</h3><div class="meta"><span class="pill cat">${esc(CAT[lang][e.category] || e.category)}</span><span class="pill">${esc(e.format)}</span></div></div></div>`).join('')
+      <div class="body"><h3>${esc(e.name)}</h3><div class="meta"><span class="pill code">${esc(e.code || '')}</span><span class="pill cat">${esc(CAT[lang][e.category] || e.category)}</span><span class="pill">${esc(e.format)}</span></div></div></div>`).join('')
       : `<p class="empty">${T[lang].none}</p>`;
   }
-  async function open(id) {
-    const e = items.find((x) => x.id === id); if (!e) return;
-    location.hash = id;
+  async function open(ref) {
+    const e = items.find((x) => (x.code || '').toUpperCase() === String(ref).toUpperCase()) || items.find((x) => x.id === ref); if (!e) return;
+    location.hash = e.code || e.id;
     let params = [];
     try { params = (await (await fetch(e.manifestUrl)).json()).params || []; } catch { /* offline: show without fields */ }
-    const ask = T[lang].ask(e.id);
+    const ask = T[lang].ask(e.code || e.id);
     $('dialog').innerHTML = `<div class="big"><img src="${esc(e.thumbnail)}" alt=""></div><div class="info">
+      <div><span class="pill code" style="font-size:16px;padding:4px 12px">${esc(e.code || '')}</span></div>
       <h2>${esc(e.name)}</h2><p>${esc(e.description)}</p>
-      <div class="meta"><span class="pill cat">${esc(CAT[lang][e.category] || e.category)}</span><span class="pill">${esc(e.format)}</span>${e.tags.map((t) => `<span class="pill">#${esc(t)}</span>`).join('')}<span class="pill">${T[lang].by} ${esc(e.author)}</span></div>
+      <div class="meta"><span class="pill cat">${esc(CAT[lang][e.category] || e.category)}</span><span class="pill">${esc(e.format)}</span>${e.tags.map((t) => `<span class="pill">#${esc(t)}</span>`).join('')}${(e.sectors || []).map((t) => `<span class="pill">${esc((tax && tax.sectors[t] && tax.sectors[t].label) || t)}</span>`).join('')}<span class="pill">v${esc(e.version || '1.0.0')}</span><span class="pill">${T[lang].by} ${esc(e.author)}</span></div>
       <div class="prompt">${esc(ask)}</div>
-      <div class="row"><button class="btn primary" id="copy">${T[lang].install}</button><a class="btn" href="https://github.com/molidestroyer/promptpaint-gallery/tree/main/components/${esc(e.id)}">${T[lang].source}</a></div>
+      <div class="row"><button class="btn primary" id="copy">${T[lang].install}</button><a class="btn" href="https://github.com/molidestroyer/promptpaint-gallery/tree/main/${esc(e.path || 'components/' + e.id)}">${T[lang].source}</a></div>
       ${params.length ? `<b>${T[lang].fields}</b><table>${params.filter((p) => !['brand', 'brandLogo'].includes(p.key)).map((p) => `<tr><td>${esc(p.key)}</td><td>${esc(p.label)}</td></tr>`).join('')}</table>` : ''}
     </div>`;
     $('copy').onclick = () => navigator.clipboard.writeText(ask).then(() => toast(T[lang].copied));
@@ -187,12 +198,16 @@
   }
   $('modal').onclick = (ev) => { if (ev.target === $('modal')) { $('modal').classList.remove('show'); history.replaceState(null, '', location.pathname); } };
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') $('modal').classList.remove('show'); });
-  $('q').oninput = draw; $('format').onchange = draw;
+  $('q').oninput = draw; $('format').onchange = draw; $('sector').onchange = draw;
+  $('packs').onclick = (ev) => { const b = ev.target.closest('[data-pack]'); if (b) { pack = pack === b.dataset.pack ? '' : b.dataset.pack; draw(); } };
   $('cats').onclick = (ev) => { const b = ev.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; draw(); } };
   $('tags').onclick = (ev) => { const b = ev.target.closest('[data-tag]'); if (b) { tag = tag === b.dataset.tag ? '' : b.dataset.tag; draw(); } };
   $('grid').onclick = (ev) => { const c = ev.target.closest('[data-id]'); if (c) open(c.dataset.id); };
   $('lang').onclick = () => setLang(lang === 'en' ? 'es' : 'en');
-  fetch('index.json').then((r) => r.json()).then((d) => { items = d.components || []; setLang(lang); if (location.hash) open(decodeURIComponent(location.hash.slice(1))); })
+  fetch('index.json').then((r) => r.json()).then((d) => {
+    items = d.components || []; cols = d.collections || []; tax = d.taxonomy || null;
+    if (tax) $('sector').insertAdjacentHTML('beforeend', Object.entries(tax.sectors).map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`).join(''));
+    setLang(lang); if (location.hash) open(decodeURIComponent(location.hash.slice(1))); })
     .catch(() => { $('grid').innerHTML = '<p class="empty">index.json could not be loaded.</p>'; });
   setLang(lang);
 </script>

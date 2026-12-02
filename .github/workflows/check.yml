@@ -1,8 +1,10 @@
-name: Check components
+name: Check
 # Runs on each pull request. Deterministic checks only (no AI, no secrets):
-# valid manifest, category from the fixed list, no JavaScript, only https:/data: addresses,
-# no personal data or secrets, a thumbnail, changes only inside components/, and real renders
-# with a 2-word and a 10-word title on a light and a dark brand (promptpaint check).
+#   1. one kind of change: templates (components/) OR taxonomy/packs (taxonomy.json, collections/)
+#   2. promptpaint gallery lint: folder = category, id ends with the format, unique ids and codes, code prefix,
+#      taxonomy tags and sectors, duplicate templates, thumbnail size, no JavaScript, no personal data
+#   3. promptpaint check on the changed templates only: renders with a 2-word and a 10-word title,
+#      on a light and a dark brand (cut text, overflow, overlaps, app buttons)
 on:
   pull_request:
 
@@ -24,23 +26,22 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --prefix _promptpaint
-      - name: Only files in components/
+      - name: One kind of change
         run: |
-          bad=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" | grep -v '^components/' || true)
-          if [ -n "$bad" ]; then echo "A component pull request can change only components/. Other files:"; echo "$bad"; exit 1; fi
-      - name: Check every component (rules + renders)
+          files=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD")
+          echo "$files"
+          comp=$(echo "$files" | grep -c '^components/' || true)
+          tax=$(echo "$files" | grep -cE '^(taxonomy\.json|collections/)' || true)
+          other=$(echo "$files" | grep -vE '^(components/|taxonomy\.json|collections/)' || true)
+          if [ -n "$other" ]; then echo "::error::A pull request can change only components/, taxonomy.json or collections/. Other files: $other"; exit 1; fi
+          if [ "$comp" -gt 0 ] && [ "$tax" -gt 0 ]; then echo "::error::Templates and taxonomy/packs go in separate pull requests."; exit 1; fi
+          dirs=$(echo "$files" | grep '^components/' | awk -F/ 'NF>=4 {print $1"/"$2"/"$3}' | sort -u | while read d; do [ -d "$d" ] && echo "$d"; done | paste -sd, -)
+          echo "CHANGED=$dirs" >> "$GITHUB_ENV"
+      - name: Lint the gallery
+        run: node _promptpaint/bin/promptpaint.js gallery lint . ${CHANGED:+--changed "$CHANGED"}
+      - name: Render the changed templates
+        if: env.CHANGED != ''
         env:
           PROMPTPAINT_NO_SANDBOX: '1'
           PROMPTPAINT_NO_UPDATE_CHECK: '1'
-        run: |
-          shopt -s nullglob
-          dirs=(components/*/)
-          [ ${#dirs[@]} -eq 0 ] && { echo "No components yet"; exit 0; }
-          node _promptpaint/bin/promptpaint.js check "${dirs[@]}"
-          for d in "${dirs[@]}"; do
-            t="${d}thumb.jpg"
-            [ -f "$t" ] || { echo "Missing $t"; exit 1; }
-            [ "$(stat -c%s "$t")" -lt 307200 ] || { echo "$t is bigger than 300 KB"; exit 1; }
-            extra=$(ls "$d" | grep -vxE 'manifest.json|template.html|thumb.jpg' || true)
-            [ -z "$extra" ] || { echo "Unexpected files in $d: $extra"; exit 1; }
-          done
+        run: node _promptpaint/bin/promptpaint.js check $(echo "$CHANGED" | tr ',' ' ')

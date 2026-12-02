@@ -1,0 +1,26 @@
+name: Ask for a template
+description: A kind of image that the gallery does not have yet.
+labels: [template-request]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What image do you need?
+      placeholder: A weekly menu board for a restaurant
+    validations: { required: true }
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options: ['4:5 post', '9:16 story', '1:1 square', '16:9 cover or banner']
+    validations: { required: true }
+  - type: input
+    id: sector
+    attributes:
+      label: Business sector
+      placeholder: food, real-estate, beauty… (see taxonomy.json)
+  - type: textarea
+    id: example
+    attributes:
+      label: Example or link (optional)
+      description: No personal data, please.

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "code": "ANN-008",
+  "name": "Split column",
+  "description": "Post split in two vertical halves: a solid color column with a giant emoji or number on the left, and the title, text and link on the right.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "bold",
+    "channel",
+    "follow",
+    "news"
+  ],
+  "params": [
+    {
+      "key": "symbol",
+      "label": "Giant emoji or number on the left",
+      "example": "📣",
+      "max": 4
+    },
+    {
+      "key": "kicker",
+      "label": "Kicker",
+      "example": "NEW CHANNEL",
+      "max": 20
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Follow us on|*WhatsApp*",
+      "max": 36
+    },
+    {
+      "key": "text",
+      "label": "Short text",
+      "example": "Offers and news first, once a day.",
+      "max": 90
+    },
+    {
+      "key": "link",
+      "label": "Link pill",
+      "example": "Link in bio",
+      "max": 30
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "sectors": [
+    "creators",
+    "general"
+  ],
+  "author": "molidestroyer",
+  "version": "1.0.0",
+  "license": "MIT"
+}

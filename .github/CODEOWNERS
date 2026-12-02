@@ -1,0 +1,6 @@
+# The maintainer reviews every change. Add co-maintainers per category here when the gallery grows,
+# for example: /components/food/ @molidestroyer @food-maintainer
+* @molidestroyer
+/taxonomy.json @molidestroyer
+/collections/ @molidestroyer
+/.github/ @molidestroyer

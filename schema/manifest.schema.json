@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molidestroyer.github.io/promptpaint-gallery/schema/manifest.schema.json",
+  "title": "promptpaint gallery component manifest",
+  "description": "manifest.json of components/<category>/<id>/. The checks of the gallery (promptpaint gallery lint) also verify the rules that JSON Schema cannot: code prefix, folder, taxonomy, duplicates.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "code",
+    "name",
+    "description",
+    "format",
+    "category",
+    "tags",
+    "sectors",
+    "params",
+    "author",
+    "version",
+    "license"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{3,4}$",
+      "description": "3 letters of the category (taxonomy.json) + a number, e.g. OFR-003. Never reused."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
+    "format": {
+      "enum": [
+        "9:16",
+        "4:5",
+        "1:1",
+        "16:9"
+      ]
+    },
+    "category": {
+      "enum": [
+        "offer",
+        "cover",
+        "carousel",
+        "announcement",
+        "event",
+        "quote",
+        "real-estate",
+        "food",
+        "education",
+        "other"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,23}$"
+      }
+    },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{1,23}$"
+      }
+    },
+    "slideRole": {
+      "enum": [
+        "cover",
+        "body",
+        "cta"
+      ]
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]{1,39}$",
+      "description": "GitHub user name"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "license": {
+      "const": "MIT"
+    },
+    "params": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "text",
+              "image"
+            ]
+          },
+          "example": {
+            "type": "string"
+          },
+          "max": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

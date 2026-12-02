@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "code": "ANN-002",
+  "name": "Closing: postcard",
+  "description": "Warm closing post like a postcard: bone paper with a dashed frame, a stamp with an emoji in the corner, a handwritten-style message and the signature.",
+  "format": "4:5",
+  "category": "announcement",
+  "tags": [
+    "closing",
+    "thanks",
+    "warm",
+    "postcard"
+  ],
+  "params": [
+    {
+      "key": "stamp",
+      "label": "Emoji on the stamp",
+      "example": "💌",
+      "max": 4
+    },
+    {
+      "key": "kicker",
+      "label": "Kicker",
+      "example": "FROM OUR TEAM",
+      "max": 24
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Thank you for|*one more year*",
+      "max": 40
+    },
+    {
+      "key": "text",
+      "label": "Message",
+      "example": "We read every message. See you in January!",
+      "max": 110
+    },
+    {
+      "key": "signature",
+      "label": "Signature",
+      "example": "— The team",
+      "max": 30
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "sectors": [
+    "general"
+  ],
+  "author": "molidestroyer",
+  "version": "1.0.0",
+  "license": "MIT"
+}

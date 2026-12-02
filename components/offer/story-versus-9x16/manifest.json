@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "code": "OFR-011",
+  "name": "Story: before and after",
+  "description": "Story with the photo on top and two price columns below, before against now, with the saving. For a clear price drop.",
+  "format": "9:16",
+  "category": "offer",
+  "tags": [
+    "story",
+    "price",
+    "comparison",
+    "sale"
+  ],
+  "params": [
+    {
+      "key": "image",
+      "label": "Photo (a scene or product; NOT the logo)",
+      "example": "",
+      "type": "image"
+    },
+    {
+      "key": "title",
+      "label": "Title (*word* = accent color, | = new line)",
+      "example": "Winter *check-up*",
+      "max": 36
+    },
+    {
+      "key": "before",
+      "label": "Old price",
+      "example": "70 €",
+      "max": 10
+    },
+    {
+      "key": "after",
+      "label": "New price",
+      "example": "49 €",
+      "max": 10
+    },
+    {
+      "key": "saving",
+      "label": "Saving line",
+      "example": "-30% until 31 December",
+      "max": 40
+    },
+    {
+      "key": "brand",
+      "label": "Brand text (default: the skin)",
+      "example": "@yourbrand",
+      "max": 28
+    },
+    {
+      "key": "brandLogo",
+      "label": "Round brand logo (default: the skin)",
+      "type": "image",
+      "example": ""
+    }
+  ],
+  "sectors": [
+    "retail",
+    "services"
+  ],
+  "author": "molidestroyer",
+  "version": "1.0.0",
+  "license": "MIT"
+}
