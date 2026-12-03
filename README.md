@@ -34,7 +34,7 @@ Packs: `starter` (all 28 first templates), `stories`, `prices`, `closings`.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: from promptpaint, say *"share this design with the community"*.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: in the promptpaint editor, tab **Share** → **Publish to the gallery**, and follow the steps (nothing to install). Or tell your AI *"share this design with the community"*.
 Every pull request is checked automatically, with no AI and no secrets: folder and category, code, taxonomy, duplicates,
 thumbnail, no JavaScript, no personal data, and real renders with a short and a long title on a light and a dark brand.
 Labels per category are added automatically. The maintainer reviews and merges.
