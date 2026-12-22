@@ -1,0 +1,9 @@
+# One small pull request a week with the new versions of the actions. CI checks it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions:
+        patterns: ['*']
