@@ -42,7 +42,7 @@ components/<category>/<id>/
 | A code is never reused, also after a template is removed | |
 | Tags and sectors come from `taxonomy.json` | `"sectors": ["food"]` |
 | `author` is your GitHub user name, `version` starts at `1.0.0`, `license` is `MIT` | |
-| No JavaScript, no `on…=` attributes, only `https:` and `data:` addresses | |
+| No JavaScript, no `on…=` attributes. Only Google Fonts can load from the internet; pictures come in image fields, never `https://site.com/{{title}}` | |
 | No personal data: names, phones, emails, local paths, client brands | |
 | Titles are elastic: `font-size: calc(110px * var(--pp-fit-title, 1))` | |
 | Use the brand variables: `var(--pp-accent)`, `var(--pp-text)`, `var(--pp-bg)`… | |
